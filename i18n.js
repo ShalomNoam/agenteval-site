@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   var LANG_KEY = "agenteval_lang";
-  var DEFAULT_LANG = "he";
+  var DEFAULT_LANG = "en";
   var currentLang = DEFAULT_LANG;
 
   /* Elements marked data-i18n-scope get sequential keys (<scope>.b1, .b2 …)

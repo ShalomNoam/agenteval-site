@@ -43,6 +43,9 @@ with no library:
   one attribute per section.
 - Only the English strings are stored (in `i18n.js`); the toggle also flips `<html dir/lang>` and
   persists the choice in `localStorage`.
+- **English is the default** for visitors with no saved choice (`DEFAULT_LANG` in `i18n.js`). The
+  inline cloak script in each page's `<head>` hides translatable text unless Hebrew was chosen, so
+  first-time visitors don't see a Hebrew flash before the swap.
 
 ## Motion
 
