@@ -1,7 +1,8 @@
 /* AgentEval landing site — language switch (Hebrew / English).
    Each page is self-contained: this script wires a fixed top-corner switch,
    flips <html dir/lang>, swaps translatable text, and persists the choice
-   in localStorage under 'agenteval_lang'. Hebrew is the source of truth
+   in sessionStorage under 'agenteval_lang' (kept across pages within a
+   visit; every new visit starts in English). Hebrew is the source of truth
    (captured from the DOM at load); only the English strings live here. */
 (function () {
   "use strict";
@@ -227,7 +228,7 @@
     }
     moveThumb();
 
-    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    try { sessionStorage.setItem(LANG_KEY, lang); } catch (e) {}
   }
 
   // Slide the dark pill under whichever label is active. The עב / EN labels
@@ -286,7 +287,7 @@
     injectSwitch();
 
     var saved = DEFAULT_LANG;
-    try { saved = localStorage.getItem(LANG_KEY) || DEFAULT_LANG; } catch (e) {}
+    try { saved = sessionStorage.getItem(LANG_KEY) || DEFAULT_LANG; } catch (e) {}
 
     // First positioning must not animate from the default spot.
     var thumb = document.querySelector(".lang-thumb");

@@ -42,10 +42,12 @@ with no library:
   (`<name>.b1`, `.b2`, …) to every heading / paragraph / list-item inside, so a page needs only
   one attribute per section.
 - Only the English strings are stored (in `i18n.js`); the toggle also flips `<html dir/lang>` and
-  persists the choice in `localStorage`.
-- **English is the default** for visitors with no saved choice (`DEFAULT_LANG` in `i18n.js`). The
-  inline cloak script in each page's `<head>` hides translatable text unless Hebrew was chosen, so
-  first-time visitors don't see a Hebrew flash before the swap.
+  keeps the choice in `sessionStorage`, so it holds across pages within a visit only.
+- **Every visit starts in English** (`DEFAULT_LANG` in `i18n.js`). The inline cloak script in each
+  page's `<head>` hides translatable text unless Hebrew was chosen in this visit, so there is no
+  Hebrew flash before the swap; it also clears the old `localStorage` key from earlier versions.
+- Pages carry `translate="no"` and `<meta name="google" content="notranslate">` so the browser
+  doesn't auto-translate over the site's own switch.
 
 ## Motion
 
